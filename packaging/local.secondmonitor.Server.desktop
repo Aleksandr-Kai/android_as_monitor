@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Второй монитор
+Comment=Планшет как второй экран
+Exec=/usr/bin/second-monitor
+Icon=local.secondmonitor
+Categories=Utility;
+StartupWMClass=second-monitor
+Terminal=false

@@ -105,7 +105,7 @@ class EvdiSource:
         try:
             lib = C.CDLL("libevdi.so.1")
         except OSError:
-            sys.exit("Нет libevdi. Сначала выполните: sudo ./setup.sh")
+            sys.exit("Нет libevdi. Установите пакет .deb или выполните: sudo ./setup.sh")
         h = C.c_void_p
         lib.evdi_check_device.argtypes = [C.c_int]
         lib.evdi_open.argtypes, lib.evdi_open.restype = [C.c_int], h
@@ -122,7 +122,7 @@ class EvdiSource:
 
         cards = [i for i in range(16) if lib.evdi_check_device(i) == 0]
         if not cards:
-            sys.exit("Нет устройства evdi. Выполните: sudo ./setup.sh")
+            sys.exit("Нет устройства evdi. Перезагрузите компьютер (из исходников: sudo ./setup.sh)")
         self.handle = lib.evdi_open(cards[0])
         if not self.handle:
             sys.exit(f"Не удалось открыть /dev/dri/card{cards[0]}")
